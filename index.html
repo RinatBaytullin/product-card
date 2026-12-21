@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,24 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
- <div class="products__content">
+  <div class="products__content">
     <div class="controls">
       <button class="controls__button button" id="change-color-all-card">Сменить цвет всех карточек</button>
       <button class="controls__button button" id="change-color-first-card">Сменить цвет первой карточки</button>
       <button class="controls__button button button--google" id="open-google">Открыть страницу Google.com</button>
       <button class="controls__button button" id="output-console-log">Вывести сообщение в консоль лог</button>
       <button class="controls__button button button--active" id="change-button-color">Сменить цвет кнопки</button>
+
+      <!-- Задание 5. Кнопка открытия модального окна -->
+      <button class="controls__button button" id="open-modal" type="button">Регистрация</button>
     </div>
-    <section class="products">
+
+    <section class="products" id="products">
       <h1 class="products__title">Выбери свой продукт</h1>
       <ul class="products__list" id="product-list"></ul>
     </section>
-  </div> 
+  </div>
+
   <template id="product-template">
     <li class="product-card">
       <img class="product-card__image" src="" alt="" width="290" height="245" />
@@ -33,15 +38,126 @@
         <span class="product-card__price-value"></span>
       </div>
       <button class="product-card__button button button--buy">
-        <img class="button__icon" src="images/button_plus.svg" width="16" height="16">
+        <img class="button__icon" src="images/button_plus.svg" width="16" height="16" alt="">
         <span class="button__text">Купить</span>
       </button>
     </li>
   </template>
-  <!-- <script src="main.js"></script>   -->
+
+  <!-- Задание 3. Семантическая вёрстка футера по макету -->
+  <footer class="footer" id="footer">
+    <div class="footer__container">
+
+      <!-- Левая колонка: название, описание и социальные сети -->
+      <div class="footer__brand" id="footer-contacts">
+        <a class="footer__logo" href="#products">Product Cards</a>
+        <p class="footer__description">У Нас Самые Лучшие Продукты Для Кожи!</p>
+
+        <!-- Социальные ссылки -->
+        <ul class="footer__socials">
+          <li>
+            <a class="footer__social-link" href="https://t.me/" aria-label="Telegram">
+              <img src="images/footer-telegram.svg" alt="" width="18" height="18">
+            </a>
+          </li>
+          <li>
+            <a class="footer__social-link" href="https://vk.com/" aria-label="ВКонтакте">
+              <img src="images/footer-vk.svg" alt="" width="20" height="18">
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Центральная колонка. Задание 4: форма подписки -->
+      <form class="subscription-form" id="subscription-form">
+        <label class="subscription-form__label" for="subscription-email">
+          Подпишись на наши акции:
+        </label>
+
+        <!-- Общий белый блок для поля и кнопки -->
+        <div class="subscription-form__field">
+          <input class="subscription-form__input" id="subscription-email"
+            name="email" type="email" placeholder="Введи Email..." required autocomplete="email">
+
+          <!-- type="submit" отправляет форму -->
+          <button class="subscription-form__button" type="submit">Подписаться</button>
+        </div>
+      </form>
+
+      <!-- Правая колонка: навигация -->
+      <nav class="footer__nav" aria-label="Быстрые ссылки">
+        <h2 class="footer__nav-title">Быстрые ссылки</h2>
+        <ul class="footer__list">
+          <li><a class="footer__link" href="#products">Главная</a></li>
+          <li><a class="footer__link" href="#product-list">Магазин</a></li>
+          <li><a class="footer__link" href="#footer-contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <!-- Нижняя часть футера: короткая линия и копирайт -->
+    <div class="footer__bottom">
+      <hr class="footer__separator">
+      <p class="footer__copyright">www.product-cards.com©all right reserve</p>
+    </div>
+  </footer>
+
+  <!-- Задание 5. Затемнение заднего фона -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Задание 5. Модальное окно -->
+  <div class="modal" id="registration-modal" role="dialog"
+    aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal__close" id="close-modal" type="button" aria-label="Закрыть окно">×</button>
+    <h2 class="modal__title" id="modal-title">Регистрация</h2>
+
+    <!-- Задание 6. Форма регистрации -->
+    <!-- novalidate позволяет обработать невалидную форму через JS и checkValidity(). -->
+    <form class="registration-form" id="registration-form" novalidate>
+      <div class="registration-form__field">
+        <label for="first-name">Имя</label>
+        <input id="first-name" name="firstName" type="text"
+          placeholder="Введите имя" minlength="2" required autocomplete="given-name">
+      </div>
+
+      <div class="registration-form__field">
+        <label for="last-name">Фамилия</label>
+        <input id="last-name" name="lastName" type="text"
+          placeholder="Введите фамилию" minlength="2" required autocomplete="family-name">
+      </div>
+
+      <div class="registration-form__field">
+        <label for="birth-date">Дата рождения</label>
+        <input id="birth-date" name="birthDate" type="date" required autocomplete="bday">
+      </div>
+
+      <div class="registration-form__field">
+        <label for="login">Логин</label>
+        <input id="login" name="login" type="text"
+          placeholder="Не менее 3 символов" minlength="3" required autocomplete="username">
+      </div>
+
+      <div class="registration-form__field">
+        <label for="password">Пароль</label>
+        <input id="password" name="password" type="password"
+          placeholder="Не менее 8 символов" minlength="8" required autocomplete="new-password">
+      </div>
+
+      <div class="registration-form__field">
+        <label for="repeat-password">Повторите пароль</label>
+        <input id="repeat-password" name="repeatPassword" type="password"
+          placeholder="Повторите пароль" minlength="8" required autocomplete="new-password">
+      </div>
+
+      <button class="button registration-form__button" type="submit">Зарегистрироваться</button>
+    </form>
+  </div>
+
+  <!-- <script src="main.js"></script> -->
   <!-- <script src="homework-7.js"></script> -->
   <!-- <script src="homework-8.js"></script> -->
-  <!--<script type="module" src="homework-9.js"></script>-->
+  <!-- <script type="module" src="homework-9.js"></script> -->
   <script type="module" src="homework-10.js"></script>
+  <script type="module" src="homework-11.js"></script>
 </body>
 </html>

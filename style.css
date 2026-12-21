@@ -3,24 +3,25 @@ body {
   font-size: 13px;
   line-height: 18px;
   color: #515076;
+  margin: 0;
 }
 @font-face {
   font-family: Montserrat;
-  src: url("fonts/Montserrat-Bold.woff2") format("woff");
+  src: url("fonts/Montserrat-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Montserrat;
-  src: url("fonts/Montserrat-Medium.woff2") format("woff");
+  src: url("fonts/Montserrat-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: Montserrat;
-  src: url("fonts/Montserrat-Regular.woff2") format("woff");
+  src: url("fonts/Montserrat-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -31,7 +32,7 @@ body {
   background-image: url("images/bg_1.jpg");
   background-repeat: no-repeat;
   background-size: 790px 697px;
-} 
+}
 .products__title { /* Выбери свой продукт */
   font-size: 70px;
   line-height: 78px;
@@ -47,7 +48,7 @@ body {
   padding: 0;
   margin: 0;
 }
-.product-card {  /* стиль для картов */ /*display: flex; и flex-direction с column добавлял все расходится расстояния между строками огромная становиться поэтому убрал*/
+.product-card { /* стиль карточки */
   background: #F7F7FA;
   width: 340px;
   padding: 25px;
@@ -60,8 +61,8 @@ body {
 .product-card:hover {
   transform: translateY(-8px);
 }
-.product-card__image { /* стиль для фотокарточки */
-  display:block;
+.product-card__image { /* стиль изображения */
+  display: block;
   width: 100%;
   height: auto;
   margin-bottom: 25px;
@@ -70,33 +71,33 @@ body {
   font-size: 12px;
   line-height: 24px;
   color: #A5A3B9;
-  text-transform: uppercase;/* это св-во делает стиль текста заглавными*/
+  text-transform: uppercase; /* делает текст заглавными */
 }
-.product-card__title { /* заголовок карточек */
-  font-size: 20px; /* размер шрифта */
-  font-weight: 700; /* жирность шрифта (bold) */
-  line-height: 27px; /* высота строки */
+.product-card__title { /* заголовок карточки */
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 27px;
 }
-.product-card__components { /* список  */
+.product-card__components { /* список компонентов */
   padding-left: 15px;
   margin-bottom: 25px;
 }
-.product-card__price { /*цена рубли*/
+.product-card__price { /* цена */
   display: flex;
-  justify-content: space-between; /*управляет расположением по горизонтали ⬅➡*/
+  justify-content: space-between;
   font-size: 20px;
   line-height: 24px;
 }
-.product-card__button { /*регулятор расположения кнопки*/
+.product-card__button { /* расположение кнопки */
   margin: 0 auto 0 auto;
-  margin-top: 20px; /* margin-top auto ставил тоже не правильно выставлялась кнопка сверху прилипает к цене, поэтому 20px поставил*/
+  margin-top: 20px;
 }
-.button { /*кнопка*/
+.button { /* кнопка */
   display: flex;
-  justify-content: center; /*управляет расположением по горизонтали ⬅➡*/
-  align-items: center; /*align-items управляет расположением по вертикали ⬆⬇*/
-  gap: 8px; /*добавляет одинаковое расстояние между + и купить.*/
-  color:#515076;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #515076;
   background-color: #FFFFFF;
   font-size: 14px;
   line-height: 20px;
@@ -104,30 +105,30 @@ body {
   font-weight: 500;
   border-radius: 6px;
   padding: 6px 12px;
-  cursor: pointer;/*указатель мыши меняется на руку*/
+  cursor: pointer;
   border: none;
   transition: transform 0.3s ease, color 0.3s;
-  box-shadow: 0px 1px 1px 0px rgb(0, 0, 0, 0.1), 
+  box-shadow: 0px 1px 1px 0px rgb(0, 0, 0, 0.1),
               0px 0px 0px 1px rgb(70, 79, 96, 0.16);
 }
-.button:hover { /*стиль при навидении на кнопку*/
+.button:hover { /* наведение на кнопку */
   box-shadow: 0px 1px 1px 0px rgb(0, 0, 0, 0.1),
               0px 0px 0px 1px rgb(70, 79, 96, 0.32);
   color: #171C26;
 }
-.button:focus { /*стиль при нажатии tab */
+.button:focus { /* фокус на кнопке */
   box-shadow: 0px 0px 0px 4px rgba(79, 219, 138, 0.2);
   outline: none;
 }
 .controls {
   display: flex;
-    flex-direction: column;
-    gap: 20px;
-    width: 300px;
-    margin-top: 400px;
-    margin-left: 20px;
+  flex-direction: column;
+  gap: 20px;
+  width: 300px;
+  margin-top: 400px;
+  margin-left: 20px;
 }
-.products__content { /*этот стиль для контейнера кнопок расположенных слева*/
+.products__content { /* контейнер кнопок и карточек */
   display: flex;
   gap: 20px;
   align-items: flex-start;
@@ -139,4 +140,288 @@ body {
 .button--active {
   background-color: #4fdb8a33;
   color: #515076;
+}
+
+/* ДЗ 11
+   Задание № 3. Футер по макету */
+.footer {
+  box-sizing: border-box;
+  min-height: 398px;
+  margin-top: 100px;
+  padding: 70px 5% 24px;
+  background-color: #393939; /* Тёмно-серый фон футера */
+  color: #FFFFFF;
+
+  /* Держим нижнюю строку у нижнего края футера */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* Три колонки: левая, центральная, правая.
+   Одинаковые крайние колонки 1fr удерживают форму по центру. */
+.footer__container {
+  display: grid;
+  grid-template-columns: 1fr 398px 1fr;
+  gap: 30px;
+  align-items: start;
+  width: 100%;
+}
+
+.footer__logo {
+  color: inherit;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  text-decoration: none;
+}
+
+.footer__description {
+  margin: 18px 0 34px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+/* Иконки Telegram и VK в одной строке */
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.footer__social-link img {
+  display: block;
+}
+
+/* Правая колонка быстрых ссылок */
+.footer__nav {
+  justify-self: end; /* Прижимаем колонку к правому краю */
+}
+.footer__nav-title {
+  margin: 0 0 18px;
+  font-size: 17px;
+  line-height: 24px;
+  font-weight: 500;
+}
+.footer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.footer__link {
+  color: inherit;
+  font-size: 15px;
+  line-height: 20px;
+  text-decoration: none;
+}
+.footer__link:hover {
+  text-decoration: underline;
+}
+
+/* Нижний копирайт и короткая декоративная линия */
+.footer__bottom {
+  text-align: center;
+}
+.footer__separator {
+  width: 55px;
+  margin: 0 auto 26px;
+  border: 0;
+  border-top: 1px solid #FFFFFF;
+}
+.footer__copyright {
+  margin: 0;
+  font-size: 15px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+
+/* Задание № 4. Форма подписки  */
+.subscription-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 398px;
+}
+.subscription-form__label {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 400;
+  text-align: center;
+}
+/* Поле и кнопка внутри общего белого прямоугольника */
+.subscription-form__field {
+  display: flex;
+  align-items: center;
+  min-height: 51px;
+  border-radius: 9px;
+  background-color: #FFFFFF;
+  box-sizing: border-box;
+}
+.subscription-form__input {
+  flex: 1; /* Поле занимает всё свободное место */
+  width: 100%;
+  min-width: 0; /* Разрешаем полю сжиматься на узком экране */
+  box-sizing: border-box;
+  padding: 16px 10px 16px 30px;
+  border: none;
+  border-radius: 9px 0 0 9px;
+  background-color: transparent;
+  color: #171717;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+}
+.subscription-form__input::placeholder {
+  color: #4a4a4a;
+}
+.subscription-form__button {
+  /* Тонкая вертикальная линия между полем и кнопкой */
+  border: none;
+  border-left: 1px solid #acaaaa;
+  padding: 0 14px 0 17px;
+  background-color: transparent;
+  color: #171717;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 19px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.subscription-form__button:hover {
+  color: #515076;
+}
+.subscription-form__field:focus-within {
+  outline: 2px solid #a5a3b9;
+  outline-offset: 3px;
+}
+.subscription-form__input:focus-visible,
+.subscription-form__button:focus-visible {
+  outline: 2px solid #515076;
+  outline-offset: -2px;
+}
+
+/* Адаптация футера для узких экранов */
+@media (max-width: 950px) {
+  .footer {
+    min-height: 0;
+    padding: 40px 5% 24px;
+    gap: 45px;
+  }
+  .footer__container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .footer__nav {
+    justify-self: start;
+  }
+  .subscription-form__label {
+    text-align: left;
+  }
+  .subscription-form__input {
+    padding-left: 15px;
+  }
+}
+
+/* Задание № 5. Затемнение и модальное окно */
+.overlay {
+  display: none; /* По умолчанию затемнение скрыто. */
+  position: fixed; /* Привязка ко всему видимому окну браузера. */
+  inset: 0; /* Занимаем всю область окна браузера. */
+  background-color: rgba(0, 0, 0, 0.5); /* Полупрозрачный чёрный фон. */
+  z-index: 1000;
+}
+.overlay--showed {
+  display: block;
+}
+.modal {
+  display: none; /* По умолчанию модалка скрыта. */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Центрируем окно по обеим осям. */
+  width: 420px;
+  max-width: calc(100% - 32px);
+  max-height: calc(100vh - 32px);
+  overflow-y: auto; /* Если окно маленькое или масштаб большой. */
+  box-sizing: border-box;
+  padding: 28px;
+  background-color: #F7F7FA;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  z-index: 1001; /* Окно находится выше overlay. */
+}
+.modal-showed {
+  display: block;
+}
+.body--modal-open {
+  overflow: hidden; /* Блокируем прокрутку страницы при открытии модалки. */
+}
+.modal__close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #515076;
+  font-size: 30px;
+  line-height: 30px;
+  cursor: pointer;
+}
+.modal__title {
+  font-size: 26px;
+  line-height: 32px;
+  margin: 0 24px 20px 0;
+}
+
+/* Задание 6. Стили формы регистрации */
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.registration-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.registration-form label {
+  font-weight: 500;
+}
+.registration-form input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: #515076;
+  padding: 10px 12px;
+  border: 1px solid #A5A3B9;
+  border-radius: 6px;
+  background-color: #fff;
+}
+.registration-form input:focus,
+.subscription-form__input:focus {
+  outline: 2px solid #a5a3b9;
+  outline-offset: 2px;
+}
+.registration-form__button {
+  margin-top: 8px;
+  padding: 12px;
+  background-color: #515076;
+  color: #fff;
+}
+.registration-form__button:hover {
+  background-color: #403f61;
+  color: #fff;
 }
